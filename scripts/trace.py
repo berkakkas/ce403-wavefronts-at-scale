@@ -1,6 +1,7 @@
 """Extract every wave of the fastest measured CUDA configuration, without machine identifiers."""
 import csv
 import os
+import sys
 import sqlite3
 import statistics as st
 import subprocess
@@ -13,18 +14,23 @@ if os.name=='nt':
     os.environ['TEMP']=os.environ['TMP']=str(Path(base)/'bin')
 exe=str(Path(base)/'bin'/('gpu.exe' if os.name=='nt' else 'gpu'))
 runs=defaultdict(list)
-for r in csv.DictReader(open('logs/gpu.csv')):
+large='--large' in sys.argv
+suffix='_large' if large else ''
+records=[row for file in (['extra','large'] if large else ['gpu'])
+         for row in csv.DictReader(open('logs/'+file+'.csv'))
+         if row['variant'].startswith('gpu/')]
+for r in records:
     runs[(r['variant'].split('/')[1],int(r['tile']))].append(float(r['seconds']))
 mode,tile=min(runs,key=lambda key:st.median(runs[key]))
 n=int(r['n'])
 Path('logs/nsys_version.txt').write_bytes(subprocess.check_output(['nsys','--version']))
-with open('logs/nsys_waves.csv','w',newline='') as waves, open('logs/nsys.csv','w',newline='') as summary:
+with open('logs/nsys_waves'+suffix+'.csv','w',newline='') as waves, open('logs/nsys'+suffix+'.csv','w',newline='') as summary:
     w=csv.writer(waves)
     s=csv.writer(summary)
     w.writerow('trial mode tile kernel start_ns end_ns blocks threads registers shared_bytes'.split())
     s.writerow('trial mode tile SMs max_warps_per_sm warp_size launches span_ns active_ns gap_ns thin_waves thin_ns'.split())
     for trial in range(1,6):
-        path=str(Path(base)/'bin'/f'trace{trial}')
+        path=str(Path(base)/'bin'/f'trace{suffix}{trial}')
         cmd=['nsys','profile','--trace=cuda','--sample=none','--cpuctxsw=none',
              '--cuda-event-trace=false','--export=sqlite','--force-overwrite=true','-o',path,
              exe,mode,str(n),str(n),r['id'],str(tile)]

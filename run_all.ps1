@@ -29,6 +29,10 @@ if ($Step -in 'trace','all') {
 if ($Step -in 'extra','all') {
     & .\.tools\python\python.exe scripts/extra.py
     Assert-StageExit 'Follow-up measurements'
+    & .\.tools\python\python.exe scripts/large.py
+    Assert-StageExit 'Large case'
+    & .\.tools\python\python.exe scripts/trace.py --large
+    Assert-StageExit 'Large profiling'
 }
 if ($Step -in 'report','all') {
     & .\.tools\python\python.exe scripts/report.py

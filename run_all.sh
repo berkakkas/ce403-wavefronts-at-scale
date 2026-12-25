@@ -23,4 +23,6 @@ if [[ "${1:-}" != "--built" ]]; then make check; fi
 python3 scripts/bench.py
 python3 scripts/trace.py
 python3 scripts/extra.py
+python3 scripts/large.py
+python3 scripts/trace.py --large
 python3 scripts/report.py
