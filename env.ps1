@@ -12,3 +12,4 @@ $env:Path="$env:I_MPI_ROOT\bin;$base\.tools\cuda\bin;$base\.tools\python;$base\.
 $env:PYTHONUTF8='1'
 $env:OMP_WAIT_POLICY='ACTIVE'
 $env:GOMP_SPINCOUNT='200000'
+$env:SW_ROOT=$base

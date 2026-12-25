@@ -1,0 +1,15 @@
+﻿CPU=13th Gen Intel(R) Core(TM) i7-13650HX
+Cores=14
+Sockets=1
+Threads=20
+RAM=34124718080
+OS=Microsoft Windows 11 Pro
+GPU=NVIDIA GeForce RTX 4060 Laptop GPU, 8188 MiB, 621.47
+GCC=g++.exe (Rev4, Built by MSYS2 project) 16.2.0
+MPI=Intel(R) MPI Library for Windows* OS, Version 2021.20.0 Build 20261208
+CUDA=Cuda compilation tools, release 12.9, V12.9.86
+CPUFlags=-std=c++17 -O3 -march=native -fopenmp -Wall -Wextra
+GPUFlags=-std=c++17 -O3 -arch=sm_89 -lineinfo
+HostCompiler=Visual Studio 2022 x64
+Runtime=I_MPI_PIN=0 I_MPI_FABRICS=shm OMP_DYNAMIC=FALSE OMP_WAIT_POLICY=ACTIVE GOMP_SPINCOUNT=200000
+Date=2026-12-25T23:21:39.0850741+03:00
