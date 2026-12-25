@@ -1,0 +1,12 @@
+.tools/
+bin/
+__pycache__/
+*.obj
+*.exp
+*.lib
+*.exe
+*.pdb
+*.nsys-rep
+*.sqlite*
+advanced.pdf
+*.zip
