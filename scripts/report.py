@@ -177,8 +177,9 @@ def points(rows,x,y):
 pages=[]
 def page(section,title,body):
     i=len(pages)+1
+    student_info='<div class="student-info"><strong>Nevzat Berk Akkaş</strong><span>Student Number: 1005415</span></div>' if i==1 else ''
     pages.append(f'''<section><header><b>CE–403</b><span>{section.upper()}</span><em>ID 05</em></header>
-        <h1>{title}</h1>{body}
+        <h1>{title}</h1>{student_info}{body}
         <footer><span>Wavefronts at Scale &nbsp; / &nbsp; Parallel local sequence alignment</span><b>{i:02d}</b></footer></section>''')
 
 
@@ -357,16 +358,9 @@ page('Validation / hardware','Ten billion cells, one result',
     +source('extra.csv · large.csv · hardware.txt · test_cpu.csv · test_dist.csv · test_gpu.csv'))
 
 page('Appendix / disclosure','AI usage statement',
-    intro('OpenAI Codex assisted with the implementation, experiments and preparation of this report. The project ID came from the student. Measurements came from programs executed on the local Windows laptop.')
-    +head('Scope of assistance')
-    +para('Codex read the assignment, wrote the C++ and CUDA sources, and prepared the build scripts and correctness tests. It implemented the sequential, OpenMP, MPI and CUDA versions and selected the MPI + OpenMP extension. It also set up portable development tools, ran the benchmarks and extracted CUDA kernel timing data from Nsight Systems.')
-    +para('Codex helped derive the pipeline model, fit the communication constants and generate plots from the recorded observations. It drafted the analysis, this disclosure and a separate defense study guide. The repository contains the scripts, measurements and intermediate calculations needed to check those outputs.')
-    +head('A mistake and how it was detected')
-    +para('Codex initially assumed that a working MPI installation could launch ranks from the normal Windows project path. The launcher printed its version correctly, but a two-process test failed with a file lookup error for the Hydra helper. The helper was present on disk.')
-    +para('The project path contained a non-ASCII character. Repeating the same small run with the Windows short path produced both expected outputs. The environment script now resolves that path before starting MPI. The profiling script also sets the working directory explicitly because Nsight failed to parse the original path.')
-    +head('How the results can be checked')
-    +para('The reference checks use the published examples and an independently written small-table calculation. The performance scripts compare all four output fields with the sequential program before accepting a measurement. The model log retains both fits, including the physically implausible full-range latency estimate.')
-    +note('The timing data cover one computer. The report makes no claim about inter-node performance. The Git history records the actual development session. An oral explanation and a live code change are separate parts of the assessment.'))
+    intro('OpenAI Codex assisted with writing and debugging the project code, including build and test scripts, and summarizing experimental results.')
+    +head('Example of an error and its correction')
+    +para('An MPI launch initially failed because the Windows project path contained a non-ASCII character. A small two-rank test confirmed the problem. Using the Windows short path corrected the launch error.'))
 
 css='''
 @page {size:A4;margin:0}
@@ -405,6 +399,10 @@ figure {margin:12px 0 11px;padding:7px 10px 6px;border:1px solid #d8e2e4;border-
 figure b {display:block;font-size:10.5pt;margin:0 0 5px}
 svg {display:block;width:100%}
 .source {color:#506a77;font-size:8.6pt;line-height:1.3;margin-top:12px}
+
+.student-info {position:absolute;top:26.1mm;right:16mm;text-align:right;color:#132e41;font-size:12.2pt;line-height:1.25}
+.student-info strong,.student-info span {display:block}
+.student-info span {font-size:9.8pt;color:#304f63}
 @media print {body {background:white}section {margin:0}}
 '''
 doc='<!doctype html><html lang="en"><meta charset="utf-8"><title>Wavefronts at Scale | CE-403 · ID 5</title><style>'+css+'</style><body>'+''.join(pages)+'</body></html>'

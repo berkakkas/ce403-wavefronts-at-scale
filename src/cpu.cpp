@@ -14,12 +14,11 @@ static Result diagonals(const char* a, const char* b, int n, int m, Scores s,
             #pragma omp for schedule(static)
             for (int i=lo; i<=hi; ++i) {
                 int j=d-i;
-                // The j=0 boundary was never written in this buffer.
                 int v=cell(j==1 ? 0:older[i-1],prev[i-1],j==1 ? 0:prev[i],a[i],b[j],s);
                 curr[i]=v;
                 local.add(v,i,j);
             }
-            // Pointers are private. The omp for barrier published all cells.
+
             std::swap(older,prev);
             std::swap(prev,curr);
         }

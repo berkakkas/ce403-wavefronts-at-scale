@@ -1,7 +1,6 @@
 #include "cpu.hpp"
 #include <mpi.h>
 
-// Five independent round-trip batches per size, after unrecorded warmups.
 static void pingpong(int rank,int size) {
     if (size!=2) throw std::invalid_argument("pingpong requires two ranks");
     std::vector<char> buffer(1<<24,'p');
